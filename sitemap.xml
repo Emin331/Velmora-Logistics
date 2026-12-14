@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://velmora.az/</loc>
+    <xhtml:link rel="alternate" hreflang="az" href="https://velmora.az/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://velmora.az/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://velmora.az/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://velmora.az/?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://velmora.az/"/>
+  </url>
+  <url>
+    <loc>https://velmora.az/?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="az" href="https://velmora.az/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://velmora.az/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://velmora.az/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://velmora.az/?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://velmora.az/"/>
+  </url>
+  <url>
+    <loc>https://velmora.az/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="az" href="https://velmora.az/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://velmora.az/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://velmora.az/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://velmora.az/?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://velmora.az/"/>
+  </url>
+  <url>
+    <loc>https://velmora.az/?lang=he</loc>
+    <xhtml:link rel="alternate" hreflang="az" href="https://velmora.az/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://velmora.az/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://velmora.az/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://velmora.az/?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://velmora.az/"/>
+  </url>
+</urlset>
