@@ -6,6 +6,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://velmora.az/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://velmora.az/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://velmora.az/?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://velmora.az/?lang=zh"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://velmora.az/"/>
   </url>
   <url>
@@ -14,6 +15,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://velmora.az/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://velmora.az/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://velmora.az/?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://velmora.az/?lang=zh"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://velmora.az/"/>
   </url>
   <url>
@@ -22,6 +24,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://velmora.az/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://velmora.az/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://velmora.az/?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://velmora.az/?lang=zh"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://velmora.az/"/>
   </url>
   <url>
@@ -30,6 +33,17 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://velmora.az/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://velmora.az/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://velmora.az/?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://velmora.az/?lang=zh"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://velmora.az/"/>
   </url>
+  <url>
+    <loc>https://velmora.az/?lang=zh</loc>
+    <xhtml:link rel="alternate" hreflang="az" href="https://velmora.az/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://velmora.az/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://velmora.az/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://velmora.az/?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://velmora.az/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://velmora.az/"/>
+  </url>
+
 </urlset>
