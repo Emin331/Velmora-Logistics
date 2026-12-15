@@ -204,6 +204,8 @@
 </script>
 <meta name="theme-color" content="#0a1f4d">
 <link rel="icon" type="image/png" href="assets/emblem.png">
+<link rel="preload" href="assets/fonts/DSEG7Classic-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/DSEG14Classic-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -773,7 +775,7 @@ html[dir="rtl"] .lstars{left:auto;right:0}
 /* header + menu clock: soft glass glow (same style as the distance counter), always visible, emerges once */
 .ledclock{position:relative;isolation:isolate;border:0;box-shadow:none;
   background:radial-gradient(120% 140% at 50% 0%,rgba(40,90,180,.26) 0%,rgba(10,28,70,.2) 48%,rgba(5,15,42,0) 100%);
-  animation:lcIn 1.8s cubic-bezier(.22,.7,.2,1) .2s backwards}
+}
 .ledclock::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
   background:linear-gradient(180deg,rgba(156,211,255,.3),rgba(156,211,255,.07) 50%,rgba(156,211,255,0) 92%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
@@ -789,7 +791,7 @@ html[dir="rtl"] .lstars{left:auto;right:0}
 /* header brand name: 3D depth + soft glow + slow light sweep (soft glass style) */
 .hdr .logo b{position:relative;color:#f4f9ff;
   text-shadow:0 .03em 0 #cfe0ff,0 .06em 0 #a3c2f2,0 .09em 0 #7398d8,0 .12em 0 #4466ad,0 .15em 0 #2a4580,0 .24em .3em rgba(0,0,0,.45),0 0 .8em rgba(124,196,255,.32);
-  animation:lgIn 1.8s cubic-bezier(.22,.7,.2,1) .1s backwards}
+}
 .hdr .logo b::after{content:"VELMORA";position:absolute;inset:0;color:transparent;text-shadow:none;pointer-events:none;
   background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) no-repeat;background-size:260% 100%;background-position:160% 0;
   -webkit-background-clip:text;background-clip:text;animation:lgSweep 8s ease-in-out 2.2s infinite}
@@ -1381,7 +1383,7 @@ html.scrl *,html.scrl *::before,html.scrl *::after,.anoff,.anoff *,.anoff *::bef
 
   <div class="trd-row"><div class="wrap trd-wrap"><div class="trd" id="trd" aria-live="off">
     <span class="trd-dot"></span>
-    <div class="trd-txt"><small data-i="tr.t"></small><b class="trd-rt"><span id="trdR"></span></b><div class="trd-led"><span class="trd-ghost">8 888</span><span class="trd-num" id="trdN">0</span><i class="trd-u">KM</i></div><em data-i="tr.s"></em></div>
+    <div class="trd-txt"><small data-i="tr.t">Bakıdan məsafə · ✈ hava yolu</small><b class="trd-rt"><span id="trdR">Bakı → Təl-Əviv</span></b><div class="trd-led"><span class="trd-ghost">8 888</span><span class="trd-num" id="trdN">1 635</span><i class="trd-u">KM</i></div><em data-i="tr.s">dünya istiqamətləri</em></div>
   </div></div></div>
   <div class="hero-copy">
     <div class="wrap">
