@@ -477,7 +477,7 @@ html[lang="he"] .map text.kl{font-family:"Heebo",sans-serif}
 .map .node circle.p{animation:pulse 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse{from{transform:scale(1);opacity:.7}to{transform:scale(3.2);opacity:0}}
 .map text{fill:#dbe9ff;font:600 15px "Inter",sans-serif}
-.map .hub text{font:800 17px "Montserrat";fill:#fff}
+.map .hub text{font:800 17px "Montserrat";fill:#fff;paint-order:stroke;stroke:#14397f;stroke-width:9px;stroke-linejoin:round}
 
 /* ===== process ===== */
 .process{padding:120px 0;background:var(--bg)}
@@ -1055,7 +1055,7 @@ html[dir="rtl"] .wa-foot button svg{transform:scaleX(-1)}
   .wa-tip{display:none}
   .map text{font-size:30px}
   .map text.kl{font-size:36px}
-  .map text.ks{font-size:22px}
+  .map text.ks{font-size:18px}
   .map .hub text{font-size:32px;transform:translateY(8px)}
   .steps{row-gap:46px}
   .hero-ui .dots{margin-inline-end:84px}
@@ -1553,16 +1553,16 @@ html.scrl *,html.scrl *::before,html.scrl *::after,.anoff,.anoff *,.anoff *::bef
       <div class="route-list" id="routeList"></div>
     </div>
     <div class="map rv d1">
-      <svg viewBox="0 0 800 750" id="mapSvg">
+      <svg viewBox="0 0 800 760" id="mapSvg">
         <defs>
           <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="rgba(124,196,255,.18)"/></pattern>
           <radialGradient id="hubg"><stop offset="0" stop-color="#3d8bff" stop-opacity=".55"/><stop offset="1" stop-color="#3d8bff" stop-opacity="0"/></radialGradient>
         </defs>
-        <rect width="800" height="750" rx="24" fill="url(#grid)"/>
-        <circle cx="430" cy="290" r="130" fill="url(#hubg)"/>
+        <rect width="800" height="760" rx="24" fill="url(#grid)"/>
+        <circle cx="400" cy="370" r="150" fill="url(#hubg)"/>
         <g id="arcs"></g>
         <g id="nodes"></g>
-        <g class="hub node"><circle class="p" cx="430" cy="290" r="10" fill="#7cc4ff"/><circle cx="430" cy="290" r="10" fill="#fff" stroke="#3d8bff" stroke-width="4"/><text x="430" y="330" text-anchor="middle" data-i="rt.baku"></text></g>
+        <g class="hub node"><circle class="p" cx="400" cy="370" r="10" fill="#7cc4ff"/><circle cx="400" cy="370" r="10" fill="#fff" stroke="#3d8bff" stroke-width="4"/><text x="400" y="408" text-anchor="middle" data-i="rt.baku"></text></g>
       </svg>
     </div>
   </div>
@@ -1950,8 +1950,8 @@ const SVC_ART=[
 </svg>`
 ];
 
-const ROUTES=[["il",250,470],["eu",150,150],["ru",380,70],["cn",700,190],["ca",640,90],["tr",170,315],["gf",620,470],["eg",100,600],["et",400,625],["so",620,610],["tz",505,715],["tn",70,440],["za",230,705]];
-const ARC_Q={eg:[270,200],et:[345,480],so:[600,440],tz:[560,500],tn:[250,400],za:[400,540]};   /* Africa: bend points so the lines go around the labels */
+const HUB=[400,370], ROUTES=[["il",160,420],["eu",215,110],["ru",400,70],["cn",700,225],["ca",590,120],["tr",95,215],["gf",675,385],["eg",200,645],["et",430,640],["so",680,580],["tz",560,700],["tn",70,345],["za",300,690]];
+/* lines open like a fan from Baku: the bend follows the direction, so they never cross */
 const STRIP_COLORS=["#1e6fd9","#e5533d","#f0a92e","#2aa36b","#0b2a66","#3d8bff","#7a8aa8","#c2410c","#0f766e"];
 
 function render(){
@@ -1980,11 +1980,12 @@ function render(){
     </article>`).join("");
   // routes
   $("#routeList").innerHTML = ROUTES.map(([k])=>`<button data-r="${k}" class="${k==="il"?"key":""}"><i></i><b>${t("r."+k)}</b>${k==="il"?`<span class="tag">★ ${t("rt.key")}</span>`:""}<small>${t("rd."+k)}</small></button>`).join("");
-  const arcD=(x,y,k)=>`M430 290 Q${ARC_Q[k]?ARC_Q[k].join(" "):(430+x)/2+" "+(Math.min(290,y)-90)} ${x} ${y}`;
-  $("#arcs").innerHTML = ROUTES.filter(r=>r[0]!=="il").map(([k,x,y])=>`<path class="arc" data-a="${k}" d="${arcD(x,y,k)}"/>`).join("")
-    + `<path class="arc key" data-a="il" d="${arcD(250,470)}"/><circle r="6" fill="#fff" style="filter:drop-shadow(0 0 6px #ffc24a)"><animateMotion dur="2.6s" repeatCount="indefinite" path="${arcD(250,470)}"/></circle>`;
-  $("#nodes").innerHTML = `<g class="node key"><circle class="p" cx="250" cy="470" r="12" fill="#ffc24a"/><circle cx="250" cy="470" r="11" fill="#ffc24a" stroke="#fff" stroke-width="3"/><text x="250" y="510" text-anchor="middle" class="kl">${t("r.il")}</text><text x="250" y="530" text-anchor="middle" class="ks">★ ${t("rt.key")}</text></g>`
-    + ROUTES.filter(r=>r[0]!=="il").map(([k,x,y])=>`<g class="node"><circle class="p" cx="${x}" cy="${y}" r="7" fill="#3d8bff"/><circle cx="${x}" cy="${y}" r="7" fill="#7cc4ff" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y-18}" text-anchor="middle">${t("r."+k)}</text></g>`).join("");
+  const arcD=(x,y)=>{ const [hx,hy]=HUB, dx=x-hx, dy=y-hy, b=.16*dx/Math.hypot(dx,dy); return `M${hx} ${hy} Q${(hx+dx/2+dy*b).toFixed(1)} ${(hy+dy/2-dx*b).toFixed(1)} ${x} ${y}`; };
+  const IL=ROUTES[0], ix=IL[1], iy=IL[2];
+  $("#arcs").innerHTML = ROUTES.filter(r=>r[0]!=="il").map(([k,x,y])=>`<path class="arc" data-a="${k}" d="${arcD(x,y)}"/>`).join("")
+    + `<path class="arc key" data-a="il" d="${arcD(ix,iy)}"/><circle r="6" fill="#fff" style="filter:drop-shadow(0 0 6px #ffc24a)"><animateMotion dur="2.6s" repeatCount="indefinite" path="${arcD(ix,iy)}"/></circle>`;
+  $("#nodes").innerHTML = `<g class="node key"><circle class="p" cx="${ix}" cy="${iy}" r="12" fill="#ffc24a"/><circle cx="${ix}" cy="${iy}" r="11" fill="#ffc24a" stroke="#fff" stroke-width="3"/><text x="${ix}" y="${iy+40}" text-anchor="middle" class="kl">${t("r.il")}</text><text x="${ix}" y="${iy+63}" text-anchor="middle" class="ks">★ ${t("rt.key")}</text></g>`
+    + ROUTES.filter(r=>r[0]!=="il").map(([k,x,y])=>`<g class="node"><circle class="p" cx="${x}" cy="${y}" r="7" fill="#3d8bff"/><circle cx="${x}" cy="${y}" r="7" fill="#7cc4ff" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y<300?y-18:y+34}" text-anchor="middle">${t("r."+k)}</text></g>`).join("");
   $$("#routeList button").forEach(b=>{
     const k=b.dataset.r;
     b.onmouseenter=()=>{ $$(".arc").forEach(a=>a.classList.toggle("on",a.dataset.a===k)); $$("#routeList button").forEach(x=>x.classList.toggle("on",x===b)); };
