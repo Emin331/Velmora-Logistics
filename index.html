@@ -670,6 +670,25 @@ html[dir="rtl"] .wx-led em{direction:rtl}
 .az-rose circle{fill:none;stroke:rgba(124,196,255,.4)}
 .az-rose text{fill:#eaf6ff;font:900 13px var(--fh);text-anchor:middle;paint-order:stroke;stroke:#050f2a;stroke-width:3px}
 @media (max-width:1080px){.az-rose{transform:translate(735px,70px) scale(1.25)}}
+/* ===== ocean lines ===== */
+.lines{padding:100px 0;background:var(--bg)}
+.ln-head{text-align:center}
+.ln-head .lead{margin-inline:auto}
+.ln-grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:46px}
+.ln-grid li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:158px;padding:20px 12px;text-align:center;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 34px -22px rgba(11,42,102,.45);transition:transform .3s,box-shadow .3s,border-color .3s}
+.ln-grid li:hover{transform:translateY(-5px);border-color:rgba(61,139,255,.55);box-shadow:0 22px 42px -20px rgba(30,111,217,.5)}
+.ln-grid svg{width:30px;height:30px;color:var(--blue-500);margin-bottom:6px}
+.ln-grid b{font:800 22px/1.2 "Montserrat",sans-serif;color:var(--ink);direction:ltr;letter-spacing:-.01em}
+.ln-grid small{font-size:13px;color:var(--muted)}
+.ln-note{margin-top:26px;text-align:center;font-size:12.5px;color:var(--muted)}
+html[data-theme="dark"] .ln-grid li{background:#0b1f4f}
+html[data-theme="dark"] .lines h2{color:#eaf2ff}
+html[data-theme="dark"] .lines .eyebrow{color:var(--sky)}
+html[data-theme="dark"] .ln-grid svg{color:var(--sky)}
+html.w3d .lines{background:rgba(245,248,253,.96)}
+html.w3d[data-theme="dark"] .lines{background:rgba(7,20,51,.72)}
+@media (max-width:900px){.ln-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media (max-width:680px){.lines{padding:80px 0}.ln-grid{margin-top:34px}.ln-grid li{min-height:128px;border-radius:16px;padding:16px 8px}.ln-grid b{font-size:18px}}
 /* ===== partner-country flags (contact, right column) ===== */
 .flags{padding:20px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid rgba(124,196,255,.14)}
 .fg-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
@@ -1603,6 +1622,24 @@ html.scrl *,html.scrl *::before,html.scrl *::after,.anoff,.anoff *,.anoff *::bef
   </div>
 </section>
 
+<!-- OCEAN LINES -->
+<section class="lines" id="lines">
+  <div class="wrap">
+    <div class="ln-head rv"><span class="eyebrow" data-i="ln.ey"></span><h2 data-i="ln.t"></h2><p class="lead" data-i="ln.p"></p></div>
+    <ul class="ln-grid rv d1">
+      <li><svg aria-hidden="true"><use href="#i-ship"/></svg><b>Maersk</b><small data-i="ln.cph"></small></li>
+      <li><svg aria-hidden="true"><use href="#i-ship"/></svg><b>MSC</b><small data-i="ln.gva"></small></li>
+      <li><svg aria-hidden="true"><use href="#i-ship"/></svg><b>CMA CGM</b><small data-i="ln.mrs"></small></li>
+      <li><svg aria-hidden="true"><use href="#i-ship"/></svg><b>Hapag-Lloyd</b><small data-i="ln.ham"></small></li>
+      <li><svg aria-hidden="true"><use href="#i-ship"/></svg><b>Evergreen</b><small data-i="ln.tao"></small></li>
+      <li><svg aria-hidden="true"><use href="#i-ship"/></svg><b>Yang Ming</b><small data-i="ln.kel"></small></li>
+      <li><svg aria-hidden="true"><use href="#i-ship"/></svg><b>Arkas Line</b><small data-i="ln.izm"></small></li>
+      <li><svg aria-hidden="true"><use href="#i-ship"/></svg><b>ZIM</b><small data-i="ln.hfa"></small></li>
+    </ul>
+    <p class="ln-note" data-i="ln.n"></p>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="wrap">
@@ -1716,7 +1753,7 @@ az:{
  "sv.6t":"Gömrük rəsmiləşdirilməsi","sv.6p":"Sənədlərin hazırlanması və gömrük prosedurlarında tam dəstək.",
  "sv.go":"WhatsApp-da sorğu",
  "rt.ey":"İstiqamətlər","rt.t":"Bakıdan dünyaya","rt.p":"Bakı strateji logistika qovşağıdır — Şərqlə Qərbi birləşdirən marşrutlar üzərində işləyirik.","rt.baku":"Bakı",
- "r.eg":"Misir","rd.eg":"Dəniz · Hava","r.et":"Efiopiya","rd.et":"Dəniz · Hava","r.so":"Somali","rd.so":"Dəniz · Hava","r.tz":"Tanzaniya","rd.tz":"Dəniz · Hava","r.tn":"Tunis","rd.tn":"Dəniz · Hava","r.za":"Cənubi Afrika","rd.za":"Dəniz · Hava","r.il":"İsrail","rd.il":"Avto · Dəniz · Gömrük","rt.key":"Əsas istiqamət","r.gf":"Körfəz ölkələri","rd.gf":"Avto · Dəniz","r.eu":"Avropa","r.cn":"Çin","r.tr":"Türkiyə","r.ru":"Rusiya","r.ca":"Orta Asiya","r.me":"Yaxın Şərq",
+ "ln.ey":"Beynəlxalq daşıyıcılar","ln.t":"Dünyanın aparıcı dəniz xətləri","ln.p":"Konteyner daşımalarında dünyada ən tanınmış gəmi xətləri. Marşrutunuza uyğun xətti menecerimizlə birlikdə seçin.","ln.n":"Adlar müvafiq şirkətlərə məxsusdur və məlumat üçün göstərilib.","ln.cph":"Kopenhagen","ln.gva":"Cenevrə","ln.mrs":"Marsel","ln.ham":"Hamburq","ln.tao":"Taoyuan","ln.kel":"Kilunq","ln.izm":"İzmir","ln.hfa":"Hayfa","r.eg":"Misir","rd.eg":"Dəniz · Hava","r.et":"Efiopiya","rd.et":"Dəniz · Hava","r.so":"Somali","rd.so":"Dəniz · Hava","r.tz":"Tanzaniya","rd.tz":"Dəniz · Hava","r.tn":"Tunis","rd.tn":"Dəniz · Hava","r.za":"Cənubi Afrika","rd.za":"Dəniz · Hava","r.il":"İsrail","rd.il":"Avto · Dəniz · Gömrük","rt.key":"Əsas istiqamət","r.gf":"Körfəz ölkələri","rd.gf":"Avto · Dəniz","r.eu":"Avropa","r.cn":"Çin","r.tr":"Türkiyə","r.ru":"Rusiya","r.ca":"Orta Asiya","r.me":"Yaxın Şərq",
  "rd.eu":"Avto · Dəmir yolu","rd.cn":"Dəmir yolu · Dəniz","rd.tr":"Avto","rd.ru":"Avto · Dəmir yolu","rd.ca":"Avto · Dəmir yolu","rd.me":"Avto · Hava",
  "pr.ey":"Necə işləyirik","pr.t":"4 sadə addım",
  "pr.1t":"Sorğu göndərin","pr.1p":"WhatsApp, telefon və ya formdan yük məlumatlarını bizə yazın.",
@@ -1756,7 +1793,7 @@ ru:{
  "sv.6t":"Таможенное оформление","sv.6p":"Подготовка документов и полное сопровождение таможенных процедур.",
  "sv.go":"Запрос в WhatsApp",
  "rt.ey":"Направления","rt.t":"Из Баку — в весь мир","rt.p":"Баку — стратегический логистический узел. Мы работаем на маршрутах, соединяющих Восток и Запад.","rt.baku":"Баку",
- "r.eg":"Египет","rd.eg":"Море · Авиа","r.et":"Эфиопия","rd.et":"Море · Авиа","r.so":"Сомали","rd.so":"Море · Авиа","r.tz":"Танзания","rd.tz":"Море · Авиа","r.tn":"Тунис","rd.tn":"Море · Авиа","r.za":"Южная Африка","rd.za":"Море · Авиа","r.il":"Израиль","rd.il":"Авто · Море · Таможня","rt.key":"Главное направление","r.gf":"Страны Залива","rd.gf":"Авто · Море","r.eu":"Европа","r.cn":"Китай","r.tr":"Турция","r.ru":"Россия","r.ca":"Центральная Азия","r.me":"Ближний Восток",
+ "ln.ey":"Международные перевозчики","ln.t":"Ведущие морские линии мира","ln.p":"Самые известные в мире контейнерные линии. Выберите подходящую для вашего маршрута вместе с нашим менеджером.","ln.n":"Названия принадлежат соответствующим компаниям и приведены для информации.","ln.cph":"Копенгаген","ln.gva":"Женева","ln.mrs":"Марсель","ln.ham":"Гамбург","ln.tao":"Таоюань","ln.kel":"Цзилун","ln.izm":"Измир","ln.hfa":"Хайфа","r.eg":"Египет","rd.eg":"Море · Авиа","r.et":"Эфиопия","rd.et":"Море · Авиа","r.so":"Сомали","rd.so":"Море · Авиа","r.tz":"Танзания","rd.tz":"Море · Авиа","r.tn":"Тунис","rd.tn":"Море · Авиа","r.za":"Южная Африка","rd.za":"Море · Авиа","r.il":"Израиль","rd.il":"Авто · Море · Таможня","rt.key":"Главное направление","r.gf":"Страны Залива","rd.gf":"Авто · Море","r.eu":"Европа","r.cn":"Китай","r.tr":"Турция","r.ru":"Россия","r.ca":"Центральная Азия","r.me":"Ближний Восток",
  "rd.eu":"Авто · Ж/д","rd.cn":"Ж/д · Море","rd.tr":"Авто","rd.ru":"Авто · Ж/д","rd.ca":"Авто · Ж/д","rd.me":"Авто · Авиа",
  "pr.ey":"Как мы работаем","pr.t":"4 простых шага",
  "pr.1t":"Отправьте заявку","pr.1p":"Напишите нам данные груза в WhatsApp, по телефону или через форму.",
@@ -1796,7 +1833,7 @@ en:{
  "sv.6t":"Customs clearance","sv.6p":"Document preparation and full support through customs procedures.",
  "sv.go":"Ask on WhatsApp",
  "rt.ey":"Routes","rt.t":"From Baku to the world","rt.p":"Baku is a strategic logistics hub — we operate on the routes that connect East and West.","rt.baku":"Baku",
- "r.eg":"Egypt","rd.eg":"Ocean · Air","r.et":"Ethiopia","rd.et":"Ocean · Air","r.so":"Somalia","rd.so":"Ocean · Air","r.tz":"Tanzania","rd.tz":"Ocean · Air","r.tn":"Tunisia","rd.tn":"Ocean · Air","r.za":"South Africa","rd.za":"Ocean · Air","r.il":"Israel","rd.il":"Road · Ocean · Customs","rt.key":"Key route","r.gf":"Gulf countries","rd.gf":"Road · Ocean","r.eu":"Europe","r.cn":"China","r.tr":"Türkiye","r.ru":"Russia","r.ca":"Central Asia","r.me":"Middle East",
+ "ln.ey":"International carriers","ln.t":"The world's leading ocean lines","ln.p":"The best-known container lines in the world. Choose the right one for your route together with our manager.","ln.n":"Names belong to their respective companies and are shown for information.","ln.cph":"Copenhagen","ln.gva":"Geneva","ln.mrs":"Marseille","ln.ham":"Hamburg","ln.tao":"Taoyuan","ln.kel":"Keelung","ln.izm":"Izmir","ln.hfa":"Haifa","r.eg":"Egypt","rd.eg":"Ocean · Air","r.et":"Ethiopia","rd.et":"Ocean · Air","r.so":"Somalia","rd.so":"Ocean · Air","r.tz":"Tanzania","rd.tz":"Ocean · Air","r.tn":"Tunisia","rd.tn":"Ocean · Air","r.za":"South Africa","rd.za":"Ocean · Air","r.il":"Israel","rd.il":"Road · Ocean · Customs","rt.key":"Key route","r.gf":"Gulf countries","rd.gf":"Road · Ocean","r.eu":"Europe","r.cn":"China","r.tr":"Türkiye","r.ru":"Russia","r.ca":"Central Asia","r.me":"Middle East",
  "rd.eu":"Road · Rail","rd.cn":"Rail · Ocean","rd.tr":"Road","rd.ru":"Road · Rail","rd.ca":"Road · Rail","rd.me":"Road · Air",
  "pr.ey":"How it works","pr.t":"4 simple steps",
  "pr.1t":"Send a request","pr.1p":"Share your cargo details via WhatsApp, phone or the form.",
@@ -1836,7 +1873,7 @@ he:{
  "sv.6t":"שחרור ממכס","sv.6p":"הכנת מסמכים וליווי מלא בהליכי המכס.",
  "sv.go":"פנייה בוואטסאפ",
  "rt.ey":"יעדים","rt.t":"מבאקו לכל העולם","rt.p":"באקו היא צומת לוגיסטי אסטרטגי — אנו פועלים בנתיבים המחברים בין המזרח למערב.","rt.baku":"באקו",
- "r.eg":"מצרים","rd.eg":"ים · אוויר","r.et":"אתיופיה","rd.et":"ים · אוויר","r.so":"סומליה","rd.so":"ים · אוויר","r.tz":"טנזניה","rd.tz":"ים · אוויר","r.tn":"תוניסיה","rd.tn":"ים · אוויר","r.za":"דרום אפריקה","rd.za":"ים · אוויר","r.il":"ישראל","rd.il":"יבשה · ים · מכס","rt.key":"יעד מרכזי","r.gf":"מדינות המפרץ","rd.gf":"יבשה · ים","r.eu":"אירופה","r.cn":"סין","r.tr":"טורקיה","r.ru":"רוסיה","r.ca":"מרכז אסיה","r.me":"המזרח התיכון",
+ "ln.ey":"מובילים בינלאומיים","ln.t":"קווי הספנות המובילים בעולם","ln.p":"קווי המכולות המוכרים בעולם. בחרו יחד עם המנהל שלנו את הקו המתאים למסלול שלכם.","ln.n":"השמות שייכים לחברות המתאימות ומוצגים למידע בלבד.","ln.cph":"קופנהגן","ln.gva":"ז׳נבה","ln.mrs":"מרסיי","ln.ham":"המבורג","ln.tao":"טאויואן","ln.kel":"קילונג","ln.izm":"איזמיר","ln.hfa":"חיפה","r.eg":"מצרים","rd.eg":"ים · אוויר","r.et":"אתיופיה","rd.et":"ים · אוויר","r.so":"סומליה","rd.so":"ים · אוויר","r.tz":"טנזניה","rd.tz":"ים · אוויר","r.tn":"תוניסיה","rd.tn":"ים · אוויר","r.za":"דרום אפריקה","rd.za":"ים · אוויר","r.il":"ישראל","rd.il":"יבשה · ים · מכס","rt.key":"יעד מרכזי","r.gf":"מדינות המפרץ","rd.gf":"יבשה · ים","r.eu":"אירופה","r.cn":"סין","r.tr":"טורקיה","r.ru":"רוסיה","r.ca":"מרכז אסיה","r.me":"המזרח התיכון",
  "rd.eu":"יבשה · רכבת","rd.cn":"רכבת · ים","rd.tr":"יבשה","rd.ru":"יבשה · רכבת","rd.ca":"יבשה · רכבת","rd.me":"יבשה · אוויר",
  "pr.ey":"איך זה עובד","pr.t":"4 צעדים פשוטים",
  "pr.1t":"שלחו פנייה","pr.1p":"כתבו לנו את פרטי המטען בוואטסאפ, בטלפון או בטופס.",
@@ -1855,7 +1892,7 @@ he:{
  "tr":["יבשה","רכבת","ים","רב-אופני","מכס"],
  "strip":["Velmora","באקו → אירופה","מכולות FCL / LCL","מכס","24/7","באקו → סין","ביטוח","באקו → ישראל","המסדרון האמצעי"]
 },
-zh:{"nav.home":"首页","nav.about":"关于我们","nav.services":"服务","nav.routes":"线路","nav.process":"合作流程","nav.contact":"联系我们","cta.write":"WhatsApp","cta.quote":"免费获取报价","cta.services":"我们的服务","cta.chat":"WhatsApp 咨询","s1.ey":"海运","s1.t":"您的货物<em>安心</em>跨越大洋","s1.p":"整箱（FCL）与拼箱（LCL）集装箱运输，直达全球主要港口。","s2.ey":"公路运输","s2.t":"门到门运输，<em>准时</em>送达","s2.p":"覆盖欧洲、土耳其、独联体及中亚的国内与国际整车 / 零担运输。","s3.ey":"铁路运输","s3.t":"经<em>中间走廊</em>从中国到欧洲","s3.p":"车皮与集装箱铁路运输——价格有竞争力，班期稳定。","s4.ey":"空运","s4.t":"紧急货物的<em>最快</em>选择","s4.p":"紧急及高价值货物，送达全球任何地方。","s5.ey":"主要线路 · 巴库 → 以色列","s5.t":"巴库到以色列——<em>最可靠</em>的线路","s5.p":"公路与海运门到门配送，含清关服务。","d5":"以色列","mp.t":"实时线路图","mp.k":"巴库 → 以色列","mp.b":"发货到以色列","msg.il":"您好！我想咨询巴库 → 以色列线路的货运。","so.t":"关注我们","so.p":"在我们的社交平台获取新闻、线路和优惠信息。","clk.city":"巴库时间","d1":"海运","d2":"公路","d3":"铁路","d4":"空运","st.1":"年经验","st.2":"服务国家","st.3":"满意客户","st.4":"在线支持","ab.ey":"关于我们","ab.t":"值得信赖的物流伙伴","ab.p":"Velmora Logistics 承运从阿塞拜疆到以色列、土耳其、欧洲、中国及独联体国家的货物。从提货到交付，运输、保险和清关等每一个环节都由我们一站式完成。","ab.c1":"持证经营","ab.c2":"货物保险","ab.c3":"全天候支持","ab.c4":"货物追踪","ab.b1t":"100% 投保","ab.b1s":"每一票货物","ab.b2t":"40+ 个国家","ab.b2s":"合作网络","sv.ey":"服务","sv.t":"我们运什么、怎么运","sv.p":"只需一次咨询，即可为任何货物找到合适的线路和运输方式。","sv.1t":"公路运输","sv.1p":"国内与国际卡车运输：整车（FTL）与拼车（LTL）。","sv.2t":"铁路运输","sv.2p":"发往独联体、中国和欧洲的车皮与集装箱运输。","sv.3t":"海运","sv.3p":"整箱与拼箱运输、港口服务及货运代理。","sv.4t":"空运","sv.4p":"紧急和贵重货物，以最短时间送达。","sv.5t":"仓储","sv.5p":"货物存储、包装、贴标及分拨。","sv.6t":"清关","sv.6p":"准备单证，全程协助办理海关手续。","sv.go":"WhatsApp 咨询","rt.ey":"线路","rt.t":"从巴库通往世界","rt.p":"巴库是战略性物流枢纽——我们运营连接东西方的线路。","rt.baku":"巴库","r.eg":"埃及","rd.eg":"海运 · 空运","r.et":"埃塞俄比亚","rd.et":"海运 · 空运","r.so":"索马里","rd.so":"海运 · 空运","r.tz":"坦桑尼亚","rd.tz":"海运 · 空运","r.tn":"突尼斯","rd.tn":"海运 · 空运","r.za":"南非","rd.za":"海运 · 空运","r.il":"以色列","rd.il":"公路 · 海运 · 清关","rt.key":"主要线路","r.gf":"海湾国家","rd.gf":"公路 · 海运","r.eu":"欧洲","r.cn":"中国","r.tr":"土耳其","r.ru":"俄罗斯","r.ca":"中亚","r.me":"中东","rd.eu":"公路 · 铁路","rd.cn":"铁路 · 海运","rd.tr":"公路","rd.ru":"公路 · 铁路","rd.ca":"公路 · 铁路","rd.me":"公路 · 空运","pr.ey":"合作流程","pr.t":"简单 4 步","pr.1t":"提交咨询","pr.1p":"通过 WhatsApp、电话或表单告诉我们货物信息。","pr.2t":"获取报价","pr.2p":"客户经理计算线路和时效，并发送报价。","pr.3t":"交付货物","pr.3p":"我们上门提货，并办理相关单证。","pr.4t":"送达","pr.4p":"您可追踪货物，按时送达目的地。","bd.t":"15 分钟获取运费报价","bd.p":"在 WhatsApp 上给我们留言——客户经理会立即回复。","ct.ey":"联系我们","ct.t":"获取您的货物运价","ct.p":"填写表单——您的咨询将直接发送到 WhatsApp，客户经理会尽快回复。","ct.phone":"电话","ct.mail":"电子邮件","ct.addr":"地址","ct.addrv":"Mərkəz Plaza，盖达尔·阿利耶夫大街 36 号，苏姆盖特，AZ5006，阿塞拜疆","ct.hours":"工作时间","ct.hoursv":"周一至周五，09:00 – 18:00","fm.t":"报价咨询","fm.p":"填写信息并通过 WhatsApp 发送。","fm.name":"姓名","fm.nameph":"您的姓名","fm.phone":"电话","fm.from":"起运地","fm.to":"目的地","fm.cityph":"城市，国家","fm.type":"运输方式","fm.weight":"重量（公斤）","fm.weightph":"例如 500","fm.msg":"留言","fm.msgph":"货物的其他信息","fm.send":"通过 WhatsApp 发送","fm.note":"您的信息仅用于处理本次咨询","ft.r":"版权所有。","wa.status":"通常几分钟内回复","wa.tip":"您好！需要运费报价吗？👋","wa.hi":"您好！👋 欢迎来到 Velmora Logistics。","wa.ask":"有什么可以帮您？请选择主题或输入您的问题：","wa.ph":"输入消息…","wa.open":"正在打开 WhatsApp…","q.1":"🚚 获取报价","q.2":"📦 追踪货物","q.3":"📄 清关问题","q.4":"🤝 商务合作","msg.hello":"您好！我从 Velmora Logistics 网站联系您。","msg.quote":"您好！我想获取运费报价。","msg.svc":"您好！我想咨询以下服务：","msg.route":"您好！我想咨询这条线路的运输：巴库 ↔","msg.form":"新的报价咨询","msg.name":"姓名","msg.phone":"电话","msg.from":"起运地","msg.to":"目的地","msg.type":"运输方式","msg.weight":"重量","msg.msg":"留言","tr":["公路","铁路","海运","多式联运","清关"],"strip":["Velmora","巴库 → 欧洲","集装箱 FCL / LCL","清关","24/7","巴库 → 中国","保险","巴库 → 以色列","中间走廊"]}};
+zh:{"nav.home":"首页","nav.about":"关于我们","nav.services":"服务","nav.routes":"线路","nav.process":"合作流程","nav.contact":"联系我们","cta.write":"WhatsApp","cta.quote":"免费获取报价","cta.services":"我们的服务","cta.chat":"WhatsApp 咨询","s1.ey":"海运","s1.t":"您的货物<em>安心</em>跨越大洋","s1.p":"整箱（FCL）与拼箱（LCL）集装箱运输，直达全球主要港口。","s2.ey":"公路运输","s2.t":"门到门运输，<em>准时</em>送达","s2.p":"覆盖欧洲、土耳其、独联体及中亚的国内与国际整车 / 零担运输。","s3.ey":"铁路运输","s3.t":"经<em>中间走廊</em>从中国到欧洲","s3.p":"车皮与集装箱铁路运输——价格有竞争力，班期稳定。","s4.ey":"空运","s4.t":"紧急货物的<em>最快</em>选择","s4.p":"紧急及高价值货物，送达全球任何地方。","s5.ey":"主要线路 · 巴库 → 以色列","s5.t":"巴库到以色列——<em>最可靠</em>的线路","s5.p":"公路与海运门到门配送，含清关服务。","d5":"以色列","mp.t":"实时线路图","mp.k":"巴库 → 以色列","mp.b":"发货到以色列","msg.il":"您好！我想咨询巴库 → 以色列线路的货运。","so.t":"关注我们","so.p":"在我们的社交平台获取新闻、线路和优惠信息。","clk.city":"巴库时间","d1":"海运","d2":"公路","d3":"铁路","d4":"空运","st.1":"年经验","st.2":"服务国家","st.3":"满意客户","st.4":"在线支持","ab.ey":"关于我们","ab.t":"值得信赖的物流伙伴","ab.p":"Velmora Logistics 承运从阿塞拜疆到以色列、土耳其、欧洲、中国及独联体国家的货物。从提货到交付，运输、保险和清关等每一个环节都由我们一站式完成。","ab.c1":"持证经营","ab.c2":"货物保险","ab.c3":"全天候支持","ab.c4":"货物追踪","ab.b1t":"100% 投保","ab.b1s":"每一票货物","ab.b2t":"40+ 个国家","ab.b2s":"合作网络","sv.ey":"服务","sv.t":"我们运什么、怎么运","sv.p":"只需一次咨询，即可为任何货物找到合适的线路和运输方式。","sv.1t":"公路运输","sv.1p":"国内与国际卡车运输：整车（FTL）与拼车（LTL）。","sv.2t":"铁路运输","sv.2p":"发往独联体、中国和欧洲的车皮与集装箱运输。","sv.3t":"海运","sv.3p":"整箱与拼箱运输、港口服务及货运代理。","sv.4t":"空运","sv.4p":"紧急和贵重货物，以最短时间送达。","sv.5t":"仓储","sv.5p":"货物存储、包装、贴标及分拨。","sv.6t":"清关","sv.6p":"准备单证，全程协助办理海关手续。","sv.go":"WhatsApp 咨询","rt.ey":"线路","rt.t":"从巴库通往世界","rt.p":"巴库是战略性物流枢纽——我们运营连接东西方的线路。","rt.baku":"巴库","ln.ey":"国际承运人","ln.t":"全球领先的海运公司","ln.p":"全球最知名的集装箱航运公司。与我们的经理一起选择适合您线路的船公司。","ln.n":"名称归各自公司所有，仅供参考。","ln.cph":"哥本哈根","ln.gva":"日内瓦","ln.mrs":"马赛","ln.ham":"汉堡","ln.tao":"桃园","ln.kel":"基隆","ln.izm":"伊兹密尔","ln.hfa":"海法","r.eg":"埃及","rd.eg":"海运 · 空运","r.et":"埃塞俄比亚","rd.et":"海运 · 空运","r.so":"索马里","rd.so":"海运 · 空运","r.tz":"坦桑尼亚","rd.tz":"海运 · 空运","r.tn":"突尼斯","rd.tn":"海运 · 空运","r.za":"南非","rd.za":"海运 · 空运","r.il":"以色列","rd.il":"公路 · 海运 · 清关","rt.key":"主要线路","r.gf":"海湾国家","rd.gf":"公路 · 海运","r.eu":"欧洲","r.cn":"中国","r.tr":"土耳其","r.ru":"俄罗斯","r.ca":"中亚","r.me":"中东","rd.eu":"公路 · 铁路","rd.cn":"铁路 · 海运","rd.tr":"公路","rd.ru":"公路 · 铁路","rd.ca":"公路 · 铁路","rd.me":"公路 · 空运","pr.ey":"合作流程","pr.t":"简单 4 步","pr.1t":"提交咨询","pr.1p":"通过 WhatsApp、电话或表单告诉我们货物信息。","pr.2t":"获取报价","pr.2p":"客户经理计算线路和时效，并发送报价。","pr.3t":"交付货物","pr.3p":"我们上门提货，并办理相关单证。","pr.4t":"送达","pr.4p":"您可追踪货物，按时送达目的地。","bd.t":"15 分钟获取运费报价","bd.p":"在 WhatsApp 上给我们留言——客户经理会立即回复。","ct.ey":"联系我们","ct.t":"获取您的货物运价","ct.p":"填写表单——您的咨询将直接发送到 WhatsApp，客户经理会尽快回复。","ct.phone":"电话","ct.mail":"电子邮件","ct.addr":"地址","ct.addrv":"Mərkəz Plaza，盖达尔·阿利耶夫大街 36 号，苏姆盖特，AZ5006，阿塞拜疆","ct.hours":"工作时间","ct.hoursv":"周一至周五，09:00 – 18:00","fm.t":"报价咨询","fm.p":"填写信息并通过 WhatsApp 发送。","fm.name":"姓名","fm.nameph":"您的姓名","fm.phone":"电话","fm.from":"起运地","fm.to":"目的地","fm.cityph":"城市，国家","fm.type":"运输方式","fm.weight":"重量（公斤）","fm.weightph":"例如 500","fm.msg":"留言","fm.msgph":"货物的其他信息","fm.send":"通过 WhatsApp 发送","fm.note":"您的信息仅用于处理本次咨询","ft.r":"版权所有。","wa.status":"通常几分钟内回复","wa.tip":"您好！需要运费报价吗？👋","wa.hi":"您好！👋 欢迎来到 Velmora Logistics。","wa.ask":"有什么可以帮您？请选择主题或输入您的问题：","wa.ph":"输入消息…","wa.open":"正在打开 WhatsApp…","q.1":"🚚 获取报价","q.2":"📦 追踪货物","q.3":"📄 清关问题","q.4":"🤝 商务合作","msg.hello":"您好！我从 Velmora Logistics 网站联系您。","msg.quote":"您好！我想获取运费报价。","msg.svc":"您好！我想咨询以下服务：","msg.route":"您好！我想咨询这条线路的运输：巴库 ↔","msg.form":"新的报价咨询","msg.name":"姓名","msg.phone":"电话","msg.from":"起运地","msg.to":"目的地","msg.type":"运输方式","msg.weight":"重量","msg.msg":"留言","tr":["公路","铁路","海运","多式联运","清关"],"strip":["Velmora","巴库 → 欧洲","集装箱 FCL / LCL","清关","24/7","巴库 → 中国","保险","巴库 → 以色列","中间走廊"]}};
 
 const LANGS=[["az","AZ"],["ru","RU"],["en","EN"],["he","עב"],["zh","中文"]];
 let lang = (function(){ var ok=["az","ru","en","he","zh"]; var q=new URLSearchParams(location.search).get("lang"); if(q&&ok.indexOf(q)>-1){ try{localStorage.setItem("vl-lang",q);}catch(e){} return q; } var st=localStorage.getItem("vl-lang"); return ok.indexOf(st)>-1?st:"az"; })();
